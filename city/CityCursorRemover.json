@@ -1,0 +1,19 @@
+{
+  "addedBy": {
+    "id": 49599979,
+    "name": "slopmods"
+  },
+  "plugin": {
+    "name": "Arkham City Cursor Remover",
+    "author": "Neato",
+    "description": "Hides the mouse cursor automatically while a controller is in use, and shows it again when the mouse or keyboard is used. No configuration needed.",
+    "version": "1",
+    "page": "https://www.nexusmods.com/batmanarkhamcity/mods/1257",
+    "files": [
+      {
+        "to": "CityCursorRemover.asi",
+        "sha256": "157CA2F26A41BF1B31CB1172A288F20304A4405A4A9560520F1AB2441DCD13C0"
+      }
+    ]
+  }
+}

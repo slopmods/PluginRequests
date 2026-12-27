@@ -1,0 +1,85 @@
+{
+  "addedBy": {
+    "id": 49599979,
+    "name": "slopmods"
+  },
+  "plugin": {
+    "name": "Joker DLC Enabler",
+    "author": "Neato",
+    "description": "Enables the Joker & Prey in the Darkness challenge DLCs while the game runs, without patching the game. Works with the Steam, GOG and Epic versions and keeps achievements enabled.",
+    "version": "2.2.1",
+    "page": "https://www.nexusmods.com/batmanarkhamasylum/mods/160",
+    "files": [
+      {
+        "to": "JokerDLCEnabler.asi",
+        "sha256": "E39D970E32AD87B121557E7B3C023F2DAAF35C4DB7E9A8610F9E22F67F0C2304"
+      }
+    ],
+    "requires": [
+      {
+        "name": "Joker & Prey in the Darkness DLC files",
+        "short": "DLC files",
+        "page": "https://community.pcgamingwiki.com/files/file/511-batman-arkham-asylum-goty-steam-dlc-from-ps3/",
+        "instructions": "Download the DLC files and drag their 'BmGame' folder into the game's main folder. Replace existing files when prompted.",
+        "files": [
+          "BmGame/CookedPC/Textures_DLC6.tfc",
+          "BmGame/CookedPC/Maps/Challenge/Combat_Cave_Joker.umap",
+          "BmGame/CookedPC/Maps/Challenge/Combat_Cell_Joker.umap",
+          "BmGame/CookedPC/Maps/Challenge/Combat_Garden_Joker.umap",
+          "BmGame/CookedPC/Maps/Challenge/Combat_Max_Joker.umap",
+          "BmGame/CookedPC/Maps/Challenge/Predator_Admin_Joker.umap",
+          "BmGame/CookedPC/Maps/Challenge/Predator_Cave_Joker.umap",
+          "BmGame/CookedPC/Maps/Challenge/Predator_Max_Joker.umap",
+          "BmGame/CookedPC/Maps/Challenge/Predator_Med_Joker.umap",
+          "BmGame/CookedPC/Maps/DLC/Combat2/CombatDLC2_C1.umap",
+          "BmGame/CookedPC/Maps/DLC/Combat2/CombatDLC2_C1_Audio.umap",
+          "BmGame/CookedPC/Maps/DLC/Combat2/CombatDLC2_C1_CLights.umap",
+          "BmGame/CookedPC/Maps/DLC/Combat2/CombatDLC2_C1_Fx.umap",
+          "BmGame/CookedPC/Maps/DLC/Combat2/CombatDLC2_C1_Lights.umap",
+          "BmGame/CookedPC/Maps/DLC/Combat2/CombatDLC2_C1_Piston.umap",
+          "BmGame/CookedPC/Maps/DLC/Combat2/CombatDLC2_C1_Static.umap",
+          "BmGame/CookedPC/Maps/DLC/Pred2/PredDLC_A2.umap",
+          "BmGame/CookedPC/Maps/DLC/Pred2/PredDLC_A2_Audio.umap",
+          "BmGame/CookedPC/Maps/DLC/Pred2/PredDLC_A2_CLights.umap",
+          "BmGame/CookedPC/Maps/DLC/Pred2/PredDLC_A2_Fx.umap",
+          "BmGame/CookedPC/Maps/DLC/Pred2/PredDLC_A2_Lights.umap",
+          "BmGame/CookedPC/Maps/DLC/Pred2/PredDLC_A2_newARCH.umap",
+          "BmGame/CookedPC/Maps/DLC/Pred2/PredDLC_A2_Static.umap",
+          "BmGame/CookedPC/Maps/Frontend/Death/Death_Batman.umap",
+          "BmGame/CookedPC/Maps/Frontend/Death/Death_Cash.umap",
+          "BmGame/CookedPC/Packages/Dialogue/LH-J-G1_SF.upk",
+          "BmGame/CookedPC/Packages/Dialogue/LH-J-G1-Combat_SF.upk",
+          "BmGame/CookedPC/Packages/Dialogue/LH-J-G2_SF.upk",
+          "BmGame/CookedPC/Packages/Dialogue/LH-J-G2-Combat_SF.upk",
+          "BmGame/CookedPC/Packages/Dialogue/LH-J-Predator-Cash_SF.upk",
+          "BmGame/CookedPC/Packages/SoundFMOD/Music/Boss/MUS_Chal_CombatJoker_SF.upk",
+          "BmGame/CookedPC/Packages/SoundFMOD/Music/Boss/MUS_Chal_JokerPredator_SF.upk"
+        ],
+        "searchFolder": "BmGame/CookedPC",
+        "extractFolder": "BmGame",
+        "restoreOnUninstall": [
+          "BmGame/Config/DefaultGame.ini"
+        ],
+        "removeOnUninstall": [
+          "BmGame/CookedPC/Maps/Challenge/*_Joker.umap",
+          "BmGame/CookedPC/Maps/DLC/Combat2/*",
+          "BmGame/CookedPC/Maps/DLC/Pred2/*",
+          "BmGame/CookedPC/Maps/Frontend/Death/Death_Batman*",
+          "BmGame/CookedPC/Maps/Frontend/Death/Death_Cash*",
+          "BmGame/CookedPC/Packages/Dialogue/LH-J-*",
+          "BmGame/CookedPC/Packages/SoundFMOD/Music/Boss/MUS_Chal_*Joker*",
+          "BmGame/CookedPC/Textures_DLC6.tfc"
+        ],
+        "contains": [
+          {
+            "file": "BmGame/Config/DefaultGame.ini",
+            "text": [
+              "CombatDLC2_C1",
+              "PredDLC_A2"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

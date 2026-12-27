@@ -1,0 +1,36 @@
+name: Check
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          path: request
+          fetch-depth: 2
+          persist-credentials: false
+      - run: git -C request worktree add --detach ../main HEAD^1
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: 10.0.x
+      # Tool from main
+      - run: dotnet build main/tools/ListChecker -c Release -o tool
+      - name: Check change request
+        run: |
+          # Block GitHub commands from user input
+          Stop=$(openssl rand -hex 16)
+          echo "::stop-commands::$Stop"
+          Result=0
+          dotnet tool/ListChecker.dll request main request || Result=$?
+          echo "::$Stop::"
+          exit $Result
+        env:
+          DOTNET_CLI_TELEMETRY_OPTOUT: 1

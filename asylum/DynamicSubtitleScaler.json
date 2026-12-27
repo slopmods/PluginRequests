@@ -1,0 +1,24 @@
+{
+  "addedBy": {
+    "id": 49599979,
+    "name": "slopmods"
+  },
+  "plugin": {
+    "name": "Dynamic Subtitle Scaler",
+    "author": "Neato",
+    "description": "Scales subtitles, loading hints and other menu text to the game's resolution and redraws every letter, so the text stays crisp at any size. No configuration needed.",
+    "version": "1.1",
+    "page": "https://www.nexusmods.com/batmanarkhamasylum/mods/375",
+    "files": [
+      {
+        "to": "DynamicSubtitleScaler.asi",
+        "sha256": "E16992CE362FADA443ECE2A3F16FB2777436264F10CF283E1A1F472D5CFDBF95"
+      },
+      {
+        "to": "DynamicSubtitleScaler.ini",
+        "sha256": "26E559572545B06CAE55764C9607E3037BBFDE56F1D158C4FA4A22B57F97C2FB",
+        "keep": true
+      }
+    ]
+  }
+}

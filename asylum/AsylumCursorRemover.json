@@ -1,0 +1,19 @@
+{
+  "addedBy": {
+    "id": 49599979,
+    "name": "slopmods"
+  },
+  "plugin": {
+    "name": "Arkham Asylum Cursor Remover",
+    "author": "Neato",
+    "description": "Hides the mouse cursor automatically while a controller is in use, and shows it again when the mouse or keyboard is used. No configuration needed.",
+    "version": "1",
+    "page": "https://www.nexusmods.com/batmanarkhamasylum/mods/374",
+    "files": [
+      {
+        "to": "AsylumCursorRemover.asi",
+        "sha256": "DC62CB5BDB25CE8624D93A319633A579454BE65EDABD14561D672C17312387F6"
+      }
+    ]
+  }
+}
