@@ -85,6 +85,10 @@ namespace ListChecker
                 {
                     Console.WriteLine($"      incompatible with the {string.Join(" and ", Stores)} version of the game");
                 }
+                if (Plugin.OlderVersions is { Count: > 0 } Older)
+                {
+                    Console.WriteLine($"      older versions: {string.Join(", ", Older.Values.Distinct())}");
+                }
                 foreach (PluginFolder Folder in Plugin.Folders ?? [])
                 {
                     Console.WriteLine($"      folder {Folder.From} -> {Folder.To}");

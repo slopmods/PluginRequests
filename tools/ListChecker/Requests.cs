@@ -10,7 +10,7 @@ namespace ListChecker
 {
     internal static partial class Requests
     {
-        private const string AddedBy = "addedBy", Plugin = "plugin", Plugins = "plugins", ListVersion = "listVersion", Schema = "schema";
+        private const string AddedBy = "addedBy", Plugin = "plugin", Plugins = "plugins", ListVersion = "listVersion", OlderVersions = "olderVersions", Schema = "schema";
         private const long MaxDownload = 1024L * 1024 * 1024;
 
         private static readonly JsonSerializerOptions Readable = new() { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
@@ -39,6 +39,10 @@ namespace ListChecker
             else if (Was == null && Old.Keys.Any(Other => Other.Equals(Name, StringComparison.OrdinalIgnoreCase)))
             {
                 return Fail("This plugin already exists.");
+            }
+            if (Is != null && ((JsonObject)Is[Plugin]!).ContainsKey(OlderVersions))
+            {
+                return Fail("\"olderVersions\" gets added when publishing and can't be part of a change request.");
             }
 
             string Folder = Directory.CreateTempSubdirectory("list").FullName;
@@ -195,12 +199,12 @@ namespace ListChecker
             }
             JsonArray Found = PluginsIn(Repo, Game);
             (JsonArray Now, int Version) = ReadList(Current);
-            string[] Before = [.. Now.Select(One => One!.ToJsonString()).Order(StringComparer.Ordinal)], After = [.. Found.Select(One => One!.ToJsonString()).Order(StringComparer.Ordinal)];
-            if (Before.SequenceEqual(After))
+            if (WithoutOlder(Now).SequenceEqual(WithoutOlder(Found)))
             {
                 Console.WriteLine($"No changes since list version {Version}.");
                 return 0;
             }
+            KeepOlder(Found, Now);
             Write(Into, Found, Version + 1);
             Console.WriteLine($"List version {Version + 1}: {Found.Count} plugin(s).");
             foreach (string Gone in NamesOf(Now).Except(NamesOf(Found)))
@@ -217,11 +221,51 @@ namespace ListChecker
         public static int Again(string Old, string Current, string Into)
         {
             (JsonArray Found, int Was) = ReadList(Old);
-            int Version = ReadList(Current).Version + 1;
+            (JsonArray Now, int Version) = ReadList(Current);
+            Version++;
+            KeepOlder(Found, Now);
             Write(Into, Found, Version);
             Console.WriteLine($"Restored list version {Was} as {Version}: {Found.Count} plugin(s).");
             return 0;
         }
+
+        private static string[] WithoutOlder(JsonArray List) => [.. List.Select(One =>
+        {
+            JsonObject Entry = One!.DeepClone().AsObject();
+            Entry.Remove(OlderVersions);
+            return Entry.ToJsonString();
+        }).Order(StringComparer.Ordinal)];
+
+        private static void KeepOlder(JsonArray Found, JsonArray Now)
+        {
+            foreach (JsonObject Entry in Found.OfType<JsonObject>())
+            {
+                if (MainOf(Entry) is not (string Name, string Sum) || Now.OfType<JsonObject>().FirstOrDefault(One => MainOf(One)?.Name.Equals(Name, StringComparison.OrdinalIgnoreCase) == true) is not JsonObject Was)
+                {
+                    continue;
+                }
+                HashSet<string> Known = new(StringComparer.OrdinalIgnoreCase) { Sum };
+                JsonObject Older = [];
+                foreach (IGrouping<string, string> Version in OlderOf(Was).Append((Version: Was["version"]!.ToString().Trim(), MainOf(Was)!.Value.Sum)).Concat(OlderOf(Entry))
+                    .Where(One => One.Version.Length <= 30 && Known.Add(One.Sum)).GroupBy(One => One.Version, One => One.Sum))
+                {
+                    string[] Sums = [.. Version];
+                    Older[Version.Key] = Sums.Length == 1 ? Sums[0] : new JsonArray([.. Sums.Select(One => JsonValue.Create(One))]);
+                }
+                Entry.Remove(OlderVersions);
+                if (Older.Count > 0)
+                {
+                    Entry[OlderVersions] = Older;
+                }
+            }
+        }
+
+        private static (string Name, string Sum)? MainOf(JsonObject Entry) => Entry["files"] is JsonArray Files
+            && Files.FirstOrDefault(One => One?["to"]?.ToString().EndsWith(".asi", StringComparison.OrdinalIgnoreCase) == true) is JsonObject Main && Main["sha256"]?.ToString() is string Sum
+            ? (Main["to"]!.ToString().Replace('\\', '/').Split('/')[^1], Sum) : null;
+
+        private static IEnumerable<(string Version, string Sum)> OlderOf(JsonObject Entry) => Entry[OlderVersions] is not JsonObject Older ? []
+            : Older.SelectMany(One => (One.Value is JsonArray Several ? Several : new JsonArray(One.Value?.DeepClone())).Select(Sum => (One.Key.Trim(), Sum?.ToString() ?? "")));
 
         private static IEnumerable<string> NamesOf(JsonArray List) => List.Select(One => $"{One!["name"]} {One["version"]}");
 

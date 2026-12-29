@@ -9,7 +9,7 @@ namespace ArkhamLauncher
         Version? MinLauncher, Uri? Page, IReadOnlyList<PluginFile> Files, PluginSource Source, IReadOnlyList<PluginRequirement> Requires,
         IReadOnlyList<SettingRule>? Settings = null, IReadOnlyList<string>? Keys = null, IReadOnlyList<TextureRule>? TextureGroups = null,
         IReadOnlyList<PluginFolder>? Folders = null, string? DownloadSha256 = null, IReadOnlyList<EngineRule>? Engine = null, IReadOnlyList<string>? Keybinds = null,
-        IReadOnlyList<string>? Incompatible = null)
+        IReadOnlyList<string>? Incompatible = null, IReadOnlyDictionary<string, string>? OlderVersions = null)
     {
         public string? StoreAgainst(string GameVersion) => Incompatible?.FirstOrDefault(Store => GameVersion.StartsWith(Store, StringComparison.OrdinalIgnoreCase));
 
@@ -363,7 +363,8 @@ namespace ArkhamLauncher
 
             return Mistakes.Count > 0 || Source == null || string.IsNullOrEmpty(Id) ? null : new CuratedPlugin(Id, Entry.Name!.Trim(), Entry.Author?.Trim() ?? "",
                 Entry.Description?.Trim() ?? "", Entry.Version!.Trim(), MinLauncher, Page, Files, Source, Requires, CheckSettings(Entry.Settings, Notes), CheckKeys(Entry.Keys, Notes), CheckTextures(Entry.TextureGroups, Notes), Folders, DownloadSha256,
-                CheckEngine(Entry.Engine, Notes), CheckKeybinds(Entry.Keybinds, Notes), CheckIncompatible(Entry.Incompatible, Notes));
+                CheckEngine(Entry.Engine, Notes), CheckKeybinds(Entry.Keybinds, Notes), CheckIncompatible(Entry.Incompatible, Notes),
+                CheckOlder(Entry.OlderVersions, Files.First(File => File.To.EndsWith(".asi", StringComparison.OrdinalIgnoreCase)).Sha256, Notes));
         }
 
         public static string Plain(string Name) =>
@@ -543,6 +544,48 @@ namespace ArkhamLauncher
                 else if (!Found.Contains(Known))
                 {
                     Found.Add(Known);
+                }
+            }
+            return Found;
+        }
+
+        // By checksum
+        private static Dictionary<string, string> CheckOlder(JsonElement? Written, string Current, List<string> Notes)
+        {
+            Dictionary<string, string> Found = [];
+            if (Written is not { ValueKind: not JsonValueKind.Null } All)
+            {
+                return Found;
+            }
+            if (All.ValueKind != JsonValueKind.Object)
+            {
+                Notes.Add("\"olderVersions\" needs version numbers with the checksum of the main .asi file, e.g. { \"1.0\": \"<sha256>\" }");
+                return Found;
+            }
+            foreach (JsonProperty One in All.EnumerateObject())
+            {
+                string Where = $"\"{One.Name}\" in \"olderVersions\"";
+                if (!IsLine(One.Name, 30))
+                {
+                    Notes.Add($"{Where} is not a valid version number");
+                    continue;
+                }
+                List<JsonElement> Sums = One.Value.ValueKind == JsonValueKind.Array ? [.. One.Value.EnumerateArray()] : [One.Value];
+                if (Sums.Count == 0 || Sums.Exists(Sum => Sum.ValueKind != JsonValueKind.String || !Sha256Pattern().IsMatch(Sum.GetString()!)))
+                {
+                    Notes.Add($"{Where} needs a valid \"sha256\" checksum");
+                    continue;
+                }
+                foreach (string Sum in Sums.Select(Sum => Sum.GetString()!.ToUpperInvariant()))
+                {
+                    if (Sum == Current)
+                    {
+                        Notes.Add($"{Where} has the same checksum as the current version");
+                    }
+                    else if (!Found.TryAdd(Sum, One.Name.Trim()))
+                    {
+                        Notes.Add($"{Where} has a checksum that is listed twice");
+                    }
                 }
             }
             return Found;
@@ -948,6 +991,7 @@ namespace ArkhamLauncher
             public JsonElement? Engine { get; set; }
             public JsonElement? Keybinds { get; set; }
             public JsonElement? Incompatible { get; set; }
+            public JsonElement? OlderVersions { get; set; }
         }
 
         [SuppressMessage("Performance", "CA1812:Avoid uninstantiated internal classes", Justification = "Created by System.Text.Json.")]
