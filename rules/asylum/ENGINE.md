@@ -28,6 +28,7 @@ Use `settings` or `textureGroups` for these (see `SETTINGS.md`), so the launcher
 | `ResX` | Resolution |
 | `ResY` | Resolution |
 | `Fullscreen` | Fullscreen |
+| `Borderless` | Fullscreen |
 | `bSmoothFrameRate` | always on |
 | `UseVsync` | Vertical Sync |
 | `DetailMode` | Texture Quality |

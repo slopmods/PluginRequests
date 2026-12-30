@@ -46,7 +46,7 @@ While a plugin is installed, it can lock or pre-select settings, block values, a
 | Setting | Values | Lines for new values (current values in brackets) |
 |---|---|---|
 | Resolution | any resolution, such as `1920x1080` |  |
-| Fullscreen | `Enabled`, `Disabled` |  |
+| Fullscreen | `Enabled`, `Borderless`, `Disabled` |  |
 | Vertical Sync | `Enabled`, `Disabled` |  |
 | Framerate Limit | 25 to 999 |  |
 | Texture Quality | `Low`, `Medium`, `High` | `DetailMode` (0, 1, 2) |
