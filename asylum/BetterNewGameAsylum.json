@@ -1,0 +1,24 @@
+{
+  "addedBy": {
+    "id": 49599979,
+    "name": "slopmods"
+  },
+  "plugin": {
+    "name": "Better New Game",
+    "author": "Neato",
+    "description": "Enhances the New Game experience by adding optional NG+/-, skin selection and intro skips, as well as challenge flags.",
+    "version": "1",
+    "page": "https://www.nexusmods.com/batmanarkhamasylum/mods/380",
+    "files": [
+      {
+        "to": "BetterNewGameAsylum.asi",
+        "sha256": "7C629702439855B55618E87681801A88071194C0A80672D73D6C2B6473B2B740"
+      },
+      {
+        "to": "BetterNewGameAsylum.ini",
+        "sha256": "B5944A9ABE4F862AE3402B504D9332EB5AAF007E3303BE926E496B524F063049",
+        "keep": true
+      }
+    ]
+  }
+}
