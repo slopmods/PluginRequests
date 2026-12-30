@@ -4,7 +4,7 @@ This repository contains all plugins from the curated lists of the [Asylum](http
 
 ## Requesting changes
 
-Use the curation request website to add, update or remove a plugin. Pull requests can't be opened directly.
+Use the [curation request website](https://launcher-curation.slopmods.workers.dev) to add, update or remove a plugin. Pull requests can't be opened directly.
 
 ## How it works
 
