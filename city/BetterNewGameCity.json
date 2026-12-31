@@ -7,12 +7,12 @@
     "name": "Better New Game",
     "author": "Neato",
     "description": "Enhances the New Game experience by adding optional NG-, intro skips, in-game skin swapping as well as challenge flags.",
-    "version": "1.2",
+    "version": "1.3",
     "page": "https://www.nexusmods.com/batmanarkhamcity/mods/1286",
     "files": [
       {
         "to": "BetterNewGameCity.asi",
-        "sha256": "678306A29A76087A122C2FE37EA9C0AA25B04C3B77CED7B8AAC88B0B0ED569EE"
+        "sha256": "1E1E02F9C290DFA251D2FC9441135480AFF0FAE4A525A7F2F0CB3266B6A2A4F3"
       },
       {
         "to": "BetterNewGameCity.ini",
