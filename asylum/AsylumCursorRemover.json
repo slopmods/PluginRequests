@@ -6,13 +6,13 @@
   "plugin": {
     "name": "Arkham Asylum Cursor Remover",
     "author": "Neato",
-    "description": "Hides the mouse cursor automatically while a controller is in use, and shows it again when the mouse or keyboard is used. No configuration needed.",
-    "version": "1",
+    "description": "Hides the mouse cursor automatically while a controller is in use, and shows it again when the mouse or keyboard is used. No configuration needed. Regardless of input device, this mod will always hide the mouse cursor during cutscenes.",
+    "version": "1.1",
     "page": "https://www.nexusmods.com/batmanarkhamasylum/mods/374",
     "files": [
       {
         "to": "AsylumCursorRemover.asi",
-        "sha256": "DC62CB5BDB25CE8624D93A319633A579454BE65EDABD14561D672C17312387F6"
+        "sha256": "F822DA1DFD28331E5B084C7CEAA22A35CD03095534B0B1E593FD806C70F2CE70"
       }
     ]
   }
